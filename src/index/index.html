@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="stylesheet" href="style.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fertilizer Shop Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+<h1>Fertilizer Shop Management System</h1>
+        </header>
+        <nav>
+            <button onclick="showSection('insert-items')">Insert Items</button>
+            <button onclick="showSection('view-items')">View Items</button>
+            <button onclick="showSection('record-sale')">Record a Sale</button>
+            <button onclick="showSection('sales-records')">View Sales Records</button>
+            <button onclick="showSection('shop-summary')">Shop Manager Summary</button>
+        </nav>
+        <main>
+            <section id="insert-items" class="hidden">
+<h2>Insert New Item</h2>
+                <form id="insert-form">
+                    <label for="itemName">Item Name:</label>
+                    <input type="text" id="itemName" name="itemName" required><br><br>
+
+                    <label for="noOfPacks">Number of Packs:</label>
+                    <input type="text" id="noOfPacks" name="noOfPacks"><br><br>
+
+                    <label for="itemSize">Item Size:</label>
+                    <input type="text" id="itemSize" name="itemSize"><br><br>
+
+                    <label for="intakeDate">Intake Date (YYYY-MM-DD):</label>
+                    <input type="date" id="intakeDate" name="intakeDate"><br><br>
+
+                    <label for="expiryDate">Expiry Date (YYYY-MM-DD):</label>
+                    <input type="date" id="expiryDate" name="expiryDate"><br><br>
+
+                    <label for="itemPrice">Item Price:</label>
+                    <input type="number" id="itemPrice" name="itemPrice" step="0.01" required><br><br>
+
+                    <button type="button" onclick="submitInsertForm()">Insert Item</button>
+                </form>
+                <div id="insert-message" class="message"></div>
+            </section>
+
+            <section id="view-items" class="hidden">
+<h2>Available Items</h2>
+                <div id="items-list">
+<p>Loading items...</p>
+                </div>
+            </section>
+
+            <section id="record-sale" class="hidden">
+<h2>Record New Sale</h2>
+                <form id="sale-form">
+                    <label for="customerName">Customer Name:</label>
+                    <input type="text" id="customerName" name="customerName" required><br><br>
+
+                    <label for="phoneNo">Phone Number:</label>
+                    <input type="tel" id="phoneNo" name="phoneNo"><br><br>
+
+                    <label for="saleDate">Sale Date (YYYY-MM-DD):</label>
+                    <input type="date" id="saleDate" name="saleDate" required><br><br>
+
+<h3>Items Sold</h3>
+                    <div id="sale-items">
+                        <div class="sale-item">
+                            <label for="itemId1">Item ID:</label>
+                            <input type="number" class="itemId" name="itemId[]"><br>
+                            <label for="quantity1">Quantity:</label>
+                            <input type="number" class="quantity" name="quantity[]"><br><br>
+                        </div>
+                        </div>
+                    <button type="button" onclick="addSaleItem()">Add Item</button><br><br>
+
+                    <button type="button" onclick="submitSaleForm()">Record Sale</button>
+                </form>
+                <div id="sale-message" class="message"></div>
+            </section>
+
+            <section id="sales-records" class="hidden">
+<h2>Sales Records</h2>
+                <div id="sales-list">
+<p>Loading sales records...</p>
+                </div>
+            </section>
+
+            <section id="shop-summary" class="hidden">
+<h2>Shop Manager Summary</h2>
+                <div id="summary-info">
+<p>Loading summary...</p>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2025 Fertilizer Shop Management System</p>
+        </footer>
+    </div>
+
+<script>
+function showSection(sectionId) {
+            const sections = document.querySelectorAll('main > section');
+    sections.forEach(section => {
+            section.classList.add('hidden');
+            });
+    document.getElementById(sectionId).classList.remove('hidden');
+
+    // Basic simulation of loading data (replace with actual API calls)
+    if (sectionId === 'view-items') {
+        document.getElementById('items-list').innerHTML = "<p>Simulated item data:<br>Item 1 - 10 packs - 5 kg - 2024-01-01 - 2025-01-01 - ₹100.00<br>Item 2 - 20 bags - 10 kg - 2024-02-15 - 2025-02-15 - ₹250.00</p>";
+    } else if (sectionId === 'sales-records') {
+        document.getElementById('sales-list').innerHTML = "<p>Simulated sales data:<br>Sale ID: 1 - Customer: John Doe - 2025-05-01 - ₹350.00 - Item 1 (Qty: 2), Item 2 (Qty: 1)</p>";
+    } else if (sectionId === 'shop-summary') {
+        document.getElementById('summary-info').innerHTML = "<p>Simulated Summary:<br>Total distinct items: 2<br>Total quantity of all items: 40<br>Average item price: ₹175.00</p>";
+    } else if (sectionId === 'insert-items') {
+        document.getElementById('insert-message').innerText = ''; // Clear previous messages
+    } else if (sectionId === 'record-sale') {
+        document.getElementById('sale-message').innerText = ''; // Clear previous messages
+    }
+}
+
+function addSaleItem() {
+            const saleItemsDiv = document.getElementById('sale-items');
+            const newItemDiv = document.createElement('div');
+    newItemDiv.classList.add('sale-item');
+    newItemDiv.innerHTML = `
+                <label for="itemId${saleItemsDiv.children.length + 1}">Item ID:</label>
+            <input type="number" class="itemId" name="itemId[]"><br>
+            <label for="quantity${saleItemsDiv.children.length + 1}">Quantity:</label>
+            <input type="number" class="quantity" name="quantity[]"><br><br>
+            `;
+    saleItemsDiv.appendChild(newItemDiv);
+}
+
+function submitInsertForm() {
+    // In a real application, you would send this data to your Java backend
+            const itemName = document.getElementById('itemName').value;
+            const noOfPacks = document.getElementById('noOfPacks').value;
+            const itemSize = document.getElementById('itemSize').value;
+            const intakeDate = document.getElementById('intakeDate').value;
+            const expiryDate = document.getElementById('expiryDate').value;
+            const itemPrice = document.getElementById('itemPrice').value;
+
+            const messageDiv = document.getElementById('insert-message');
+    messageDiv.innerText = `Simulated insert: Name: ${itemName}, Packs: ${noOfPacks}, Size: ${itemSize}, Intake: ${intakeDate}, Expiry: ${expiryDate}, Price: ${itemPrice}`;
+}
+
+function submitSaleForm() {
+    // In a real application, you would send this data to your Java backend
+            const customerName = document.getElementById('customerName').value;
+            const phoneNo = document.getElementById('phoneNo').value;
+            const saleDate = document.getElementById('saleDate').value;
+            const itemIds = Array.from(document.querySelectorAll('#sale-items .itemId')).map(input => input.value);
+            const quantities = Array.from(document.querySelectorAll('#sale-items .quantity')).map(input => input.value);
+
+            const messageDiv = document.getElementById('sale-message');
+    messageDiv.innerText = `Simulated sale: Customer: ${customerName}, Phone: ${phoneNo}, Date: ${saleDate}, Items: ${itemIds.map((id, index) => `ID: ${id}, Qty: ${quantities[index]}`).join(', ')}`;
+}
+
+// Show the "Insert Items" section by default
+showSection('insert-items');
+    </script>
+</body>
+</html>
